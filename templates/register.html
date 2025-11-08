@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register - Farmer Advisory Assistant</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+
+<body class="login-bg flex items-center justify-center min-h-screen">
+
+  <div class="glass-card p-10 text-center max-w-md w-full">
+
+      <div class="icon-wrapper rounded-full w-16 h-16 mx-auto flex items-center justify-center shadow-md">
+        <i class="fas fa-tractor text-white text-3xl"></i>
+      </div>
+
+      <h1 class="text-3xl font-semibold text-white tracking-wide mt-4">Register</h1>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="mb-4 text-red-300 font-medium mt-4">
+            {% for message in messages %}
+              <p>{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" class="space-y-4 mt-6" onsubmit="return validateForm()">
+
+        <!-- Username -->
+        <input type="text" id="username" name="username" placeholder="Username"
+          class="input-field" required />
+        <p id="usernameError" class="text-red-300 text-sm hidden"></p>
+
+        <!-- Password -->
+        <input type="password" id="password" name="password" placeholder="Password"
+          class="input-field" required />
+        <p id="passwordError" class="text-red-300 text-sm hidden"></p>
+
+        <button type="submit" class="primary-btn">
+          <i class="fas fa-user-plus mr-2"></i> Register
+        </button>
+      </form>
+
+      <p class="mt-4 text-white/80 text-sm">
+        Already have an account?
+        <a href="/login" class="text-yellow-300 hover:underline font-medium">Login</a>
+      </p>
+
+  </div>
+
+  <!-- JavaScript Form Validation -->
+  <script>
+    function validateForm() {
+      let valid = true;
+
+      let username = document.getElementById("username").value.trim();
+      let password = document.getElementById("password").value.trim();
+
+      let usernameError = document.getElementById("usernameError");
+      let passwordError = document.getElementById("passwordError");
+
+      // Reset previous errors
+      usernameError.classList.add("hidden");
+      passwordError.classList.add("hidden");
+
+      // Username validation
+      if (username.length < 4) {
+        usernameError.textContent = "Username must be at least 4 characters.";
+        usernameError.classList.remove("hidden");
+        valid = false;
+      }
+
+      // Password validation: 6 chars + at least one number
+      const passwordRegex = /^(?=.*[0-9]).{6,}$/;
+      if (!passwordRegex.test(password)) {
+        passwordError.textContent = "Password must be at least 6 characters and include a number.";
+        passwordError.classList.remove("hidden");
+        valid = false;
+      }
+
+      return valid;
+    }
+  </script>
+
+</body>
+</html>

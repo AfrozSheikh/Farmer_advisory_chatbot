@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Farmer Advisory Assistant</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+</head>
+
+<body class="login-bg flex items-center justify-center min-h-screen">
+
+  <div class="login-card p-10 text-center max-w-md w-full">
+    
+    <div class="rounded-full bg-white/20 w-16 h-16 mx-auto flex items-center justify-center mb-6 shadow-md">
+      <i class="fas fa-tractor text-white text-3xl"></i>
+    </div>
+
+    <h1 class="text-3xl font-semibold text-white tracking-wide">Farmer Advisory Assistant</h1>
+    <p class="text-white/70 text-sm mt-2 mb-8">Smart agricultural guidance powered by AI</p>
+
+    <div class="space-y-4">
+      <a href="/login" class="login-btn bg-indigo-600 hover:bg-indigo-700">
+        <i class="fas fa-sign-in-alt mr-2"></i> Login
+      </a>
+
+      <a href="/register" class="login-btn bg-green-600 hover:bg-green-700">
+        <i class="fas fa-user-plus mr-2"></i> Register
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>
