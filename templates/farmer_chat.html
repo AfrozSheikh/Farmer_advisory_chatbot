@@ -86,11 +86,30 @@
                     </div>
                 </div>
 
-                <!-- INPUT AREA REMOVED FOR STATIC PAGE -->
+                <!-- INPUT AREA -->
+                <div class="border-t border-gray-200 p-4 bg-white">
+                    <form onsubmit="sendMessage(event)" class="flex gap-2">
+                        <input type="text" id="user_input" name="user_input"
+                            placeholder="Ask about crops, soil, fertilizers, irrigation..."
+                            class="input-box" required />
+
+                        <button type="submit" id="send_button" class="send-btn">
+                            <i class="fas fa-paper-plane mr-2"></i> Send
+                        </button>
+                    </form>
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="quick-label">Quick Queries:</span>
+                        <button class="chip">How to improve soil health?</button>
+                        <button class="chip">Best fertilizers for crops?</button>
+                        <button class="chip">Irrigation tips for dry areas</button>
+                        <button class="chip">Pest control methods</button>
+                    </div>
+                </div>
             </main>
         </div>
     </div>
 
-
+<script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
