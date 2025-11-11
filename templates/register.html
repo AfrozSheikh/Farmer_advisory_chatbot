@@ -58,40 +58,5 @@
       </p>
 
   </div>
-
-  <!-- JavaScript Form Validation -->
-  <script>
-    function validateForm() {
-      let valid = true;
-
-      let username = document.getElementById("username").value.trim();
-      let password = document.getElementById("password").value.trim();
-
-      let usernameError = document.getElementById("usernameError");
-      let passwordError = document.getElementById("passwordError");
-
-      // Reset previous errors
-      usernameError.classList.add("hidden");
-      passwordError.classList.add("hidden");
-
-      // Username validation
-      if (username.length < 4) {
-        usernameError.textContent = "Username must be at least 4 characters.";
-        usernameError.classList.remove("hidden");
-        valid = false;
-      }
-
-      // Password validation: 6 chars + at least one number
-      const passwordRegex = /^(?=.*[0-9]).{6,}$/;
-      if (!passwordRegex.test(password)) {
-        passwordError.textContent = "Password must be at least 6 characters and include a number.";
-        passwordError.classList.remove("hidden");
-        valid = false;
-      }
-
-      return valid;
-    }
-  </script>
-
 </body>
 </html>
